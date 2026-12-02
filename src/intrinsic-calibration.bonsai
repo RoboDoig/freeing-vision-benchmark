@@ -395,7 +395,7 @@
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="spk:SpinnakerCapture">
           <spk:Index xsi:nil="true" />
-          <spk:SerialNumber>25224819</spk:SerialNumber>
+          <spk:SerialNumber>25170682</spk:SerialNumber>
           <spk:ColorProcessing>Default</spk:ColorProcessing>
         </Combinator>
       </Expression>

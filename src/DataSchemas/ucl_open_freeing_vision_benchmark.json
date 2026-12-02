@@ -727,13 +727,22 @@
         "camera": {
           "$ref": "#/$defs/CalibratedSpinnakerCamera",
           "title": "Camera"
+        },
+        "behaviorBoard": {
+          "$ref": "#/$defs/BehaviorBoard"
+        },
+        "cameraController": {
+          "$ref": "#/$defs/CameraTriggerController",
+          "title": "CameraController"
         }
       },
       "required": [
         "screen",
         "aruco1",
         "aruco2",
-        "camera"
+        "camera",
+        "behaviorBoard",
+        "cameraController"
       ],
       "title": "UclOpenFreeingVisionPlaneBenchmarkModel",
       "type": "object"

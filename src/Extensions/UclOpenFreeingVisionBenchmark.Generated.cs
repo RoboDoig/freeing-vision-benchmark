@@ -2576,6 +2576,10 @@ namespace UclOpenFreeingVisionBenchmark
     
         private CalibratedSpinnakerCamera _camera;
     
+        private BehaviorBoard _behaviorBoard;
+    
+        private CameraTriggerController _cameraController;
+    
         public UclOpenFreeingVisionPlaneBenchmarkModel()
         {
             _version = "0.0.0-rc1";
@@ -2583,6 +2587,8 @@ namespace UclOpenFreeingVisionBenchmark
             _aruco1 = new ArucoCalibration();
             _aruco2 = new ArucoCalibration();
             _camera = new CalibratedSpinnakerCamera();
+            _behaviorBoard = new BehaviorBoard();
+            _cameraController = new CameraTriggerController();
         }
     
         protected UclOpenFreeingVisionPlaneBenchmarkModel(UclOpenFreeingVisionPlaneBenchmarkModel other)
@@ -2592,6 +2598,8 @@ namespace UclOpenFreeingVisionBenchmark
             _aruco1 = other._aruco1;
             _aruco2 = other._aruco2;
             _camera = other._camera;
+            _behaviorBoard = other._behaviorBoard;
+            _cameraController = other._cameraController;
         }
     
         [Newtonsoft.Json.JsonPropertyAttribute("version")]
@@ -2668,6 +2676,36 @@ namespace UclOpenFreeingVisionBenchmark
             }
         }
     
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        [Newtonsoft.Json.JsonPropertyAttribute("behaviorBoard", Required=Newtonsoft.Json.Required.Always)]
+        [YamlDotNet.Serialization.YamlMemberAttribute(Alias="behaviorBoard")]
+        public BehaviorBoard BehaviorBoard
+        {
+            get
+            {
+                return _behaviorBoard;
+            }
+            set
+            {
+                _behaviorBoard = value;
+            }
+        }
+    
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        [Newtonsoft.Json.JsonPropertyAttribute("cameraController", Required=Newtonsoft.Json.Required.Always)]
+        [YamlDotNet.Serialization.YamlMemberAttribute(Alias="cameraController")]
+        public CameraTriggerController CameraController
+        {
+            get
+            {
+                return _cameraController;
+            }
+            set
+            {
+                _cameraController = value;
+            }
+        }
+    
         public System.IObservable<UclOpenFreeingVisionPlaneBenchmarkModel> Generate()
         {
             return System.Reactive.Linq.Observable.Defer(() => System.Reactive.Linq.Observable.Return(new UclOpenFreeingVisionPlaneBenchmarkModel(this)));
@@ -2684,7 +2722,9 @@ namespace UclOpenFreeingVisionBenchmark
             stringBuilder.Append("Screen = " + _screen + ", ");
             stringBuilder.Append("Aruco1 = " + _aruco1 + ", ");
             stringBuilder.Append("Aruco2 = " + _aruco2 + ", ");
-            stringBuilder.Append("Camera = " + _camera);
+            stringBuilder.Append("Camera = " + _camera + ", ");
+            stringBuilder.Append("BehaviorBoard = " + _behaviorBoard + ", ");
+            stringBuilder.Append("CameraController = " + _cameraController);
             return true;
         }
     

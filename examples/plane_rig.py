@@ -10,6 +10,8 @@ from open_rigs.video import SpinnakerCamera
 from open_rigs.vision import Screen
 from open_rigs.core import Vector3
 
+trigger_frequency = 100
+
 rig = UclOpenFreeingVisionPlaneBenchmarkModel(
     root_path="../temp_data",
     screen = Screen(
@@ -17,16 +19,24 @@ rig = UclOpenFreeingVisionPlaneBenchmarkModel(
         window_height=1080,
         target_render_frequency=360,
         target_update_frequency=360,
-        display_index=1
+        display_index=0
     ),
-    aruco_1=ArucoCalibration(aruco_size=0.04, offset=Vector3(x=0.0, y=0.0, z=0.0)),
+    aruco_1=ArucoCalibration(aruco_size=0.04, offset=Vector3(x=0.0, y=-0.1, z=0.0)),
     aruco_2=ArucoCalibration(aruco_size=0.04, offset=Vector3(x=-0.0, y=0.0, z=0.0)),
     camera=CalibratedSpinnakerCamera(
-        calibration_file="./intrinsics/camera_25224819/2026-11-19/2026-11-19T13-6-11_intrinsics.yml",
-        serial_number="25224819",
-        trigger_frequency=150,
-        exposure_time=5000,
+        calibration_file="/intrinsics/camera_25170682/2026-11-20/2026-11-20T15-30-35_intrinsics.yml",
+        serial_number="25170682",
+        trigger_frequency=trigger_frequency,
+        exposure_time=9208,
         binning=2
+    ),
+    behavior_board=BehaviorBoard(
+        port_name="COM4"
+    ),
+    camera_controller=CameraTriggerController(
+        trigger0_frequency=trigger_frequency,
+        trigger1_frequency=trigger_frequency,
+        exposure_time=9208,
     )
 )
 

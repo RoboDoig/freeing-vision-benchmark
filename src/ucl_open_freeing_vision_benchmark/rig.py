@@ -4,7 +4,7 @@ import math
 
 from open_rigs.core.rig import Rig
 from open_rigs.core import Vector3
-from open_rigs.devices.behavior_board import BehaviorBoard
+from open_rigs.devices.behavior_board import BehaviorBoard, CameraTriggerController
 from open_rigs.video import SpinnakerCamera
 from open_rigs.vision import Screen
 from swc.aeon.schema import BaseSchema
@@ -79,3 +79,5 @@ class UclOpenFreeingVisionPlaneBenchmarkModel(BaseSchema):
     aruco_1: ArucoCalibration
     aruco_2: ArucoCalibration
     camera: CalibratedSpinnakerCamera
+    behavior_board: BehaviorBoard
+    camera_controller: CameraTriggerController
