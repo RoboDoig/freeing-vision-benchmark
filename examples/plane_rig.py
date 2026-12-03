@@ -24,7 +24,7 @@ rig = UclOpenFreeingVisionPlaneBenchmarkModel(
     aruco_1=ArucoCalibration(aruco_size=0.04, offset=Vector3(x=0.0, y=-0.1, z=0.0)),
     aruco_2=ArucoCalibration(aruco_size=0.04, offset=Vector3(x=-0.0, y=0.0, z=0.0)),
     camera=CalibratedSpinnakerCamera(
-        calibration_file="/intrinsics/camera_25170682/2026-11-20/2026-11-20T15-30-35_intrinsics.yml",
+        calibration_file="intrinsics/camera_25170682/2026-11-20/2026-11-20T15-30-35_intrinsics.yml",
         serial_number="25170682",
         trigger_frequency=trigger_frequency,
         exposure_time=9208,
