@@ -73,11 +73,7 @@ namespace UclOpenFreeingVisionBenchmark
         {
             var r = rotation;
             var t = translation;
-            var transform = new Matrix4(
-                (float)r[0, 0], (float)r[1, 0], (float)r[2, 0], 0f,
-                (float)r[0, 1], (float)r[1, 1], (float)r[2, 1], 0f,
-                (float)r[0, 2], (float)r[1, 2], (float)r[2, 2], 0f,
-                (float)t.X, (float)t.Y, (float)t.Z, 1f);
+            var transform = ToMatrix4(r, t);
 
             return new RigidFit
             {
@@ -88,6 +84,19 @@ namespace UclOpenFreeingVisionBenchmark
                 Transform = transform,
                 InverseTransform = Matrix4.Invert(transform)
             };
+        }
+
+        /// <summary>
+        /// Builds an OpenTK matrix (row-vector convention) from a row-major rotation R and translation t, such that
+        /// <c>OpenTK.Vector3.TransformPosition(p, matrix) ≈ R · p + t</c>.
+        /// </summary>
+        internal static Matrix4 ToMatrix4(double[,] r, Vector3d t)
+        {
+            return new Matrix4(
+                (float)r[0, 0], (float)r[1, 0], (float)r[2, 0], 0f,
+                (float)r[0, 1], (float)r[1, 1], (float)r[2, 1], 0f,
+                (float)r[0, 2], (float)r[1, 2], (float)r[2, 2], 0f,
+                (float)t.X, (float)t.Y, (float)t.Z, 1f);
         }
 
         /// <summary>Transforms a reference-frame point into the measured frame using the fit.</summary>
