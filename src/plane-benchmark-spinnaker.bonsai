@@ -279,14 +279,14 @@
                     <Width>0.596841</Width>
                     <Height>0.335723042</Height>
                     <Rotation>
-                      <X>-13.439425989243821</X>
-                      <Y>94.183588993759358</Y>
-                      <Z>14.89033319255201</Z>
+                      <X>-10.27669237991743</X>
+                      <Y>121.61797953103186</Y>
+                      <Z>19.176273481640425</Z>
                     </Rotation>
                     <Translation>
-                      <X>0.14785920381546019</X>
-                      <Y>0.038259375095367421</Y>
-                      <Z>-0.11909209638834001</Z>
+                      <X>-0.11935199797153473</X>
+                      <Y>0.088259294629096985</Y>
+                      <Z>0.14262503385543823</Z>
                     </Translation>
                   </Expression>
                   <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
@@ -661,7 +661,7 @@
                           </PropertyMappings>
                         </Expression>
                         <Expression xsi:type="io:CsvWriter">
-                          <io:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T18-10-56\VideoData\VideoData.csv</io:FileName>
+                          <io:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T18-26-31\VideoData\VideoData.csv</io:FileName>
                           <io:Append>false</io:Append>
                           <io:Overwrite>false</io:Overwrite>
                           <io:Suffix>None</io:Suffix>
@@ -746,7 +746,7 @@
                         </Expression>
                         <Expression xsi:type="Combinator">
                           <Combinator xsi:type="cv:VideoWriter">
-                            <cv:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T18-10-56\VideoData\VideoData.avi</cv:FileName>
+                            <cv:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T18-26-31\VideoData\VideoData.avi</cv:FileName>
                             <cv:Suffix>None</cv:Suffix>
                             <cv:Buffered>true</cv:Buffered>
                             <cv:Overwrite>false</cv:Overwrite>
@@ -1527,7 +1527,7 @@
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="p1:ProjectToPlane">
-          <p1:Height>0</p1:Height>
+          <p1:Height>0.15</p1:Height>
           <p1:Convention>OpenGL</p1:Convention>
         </Combinator>
       </Expression>
@@ -1565,7 +1565,7 @@
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="p1:ProjectToPlane">
-          <p1:Height>0</p1:Height>
+          <p1:Height>0.15</p1:Height>
           <p1:Convention>OpenGL</p1:Convention>
         </Combinator>
       </Expression>
@@ -1579,7 +1579,9 @@
         <Combinator xsi:type="rx:WithLatestFrom" />
       </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="p1:ComputeMarkerPose" />
+        <Combinator xsi:type="p1:ComputeMarkerPose">
+          <p1:XDirection>LeftToRight</p1:XDirection>
+        </Combinator>
       </Expression>
       <Expression xsi:type="MemberSelector">
         <Selector>CameraTransform</Selector>
