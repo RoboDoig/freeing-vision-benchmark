@@ -2576,6 +2576,8 @@ namespace UclOpenFreeingVisionBenchmark
     
         private CalibratedSpinnakerCamera _camera;
     
+        private SpinnakerCamera _monitorCamera;
+    
         private BehaviorBoard _behaviorBoard;
     
         private CameraTriggerController _cameraController;
@@ -2587,6 +2589,7 @@ namespace UclOpenFreeingVisionBenchmark
             _aruco1 = new ArucoCalibration();
             _aruco2 = new ArucoCalibration();
             _camera = new CalibratedSpinnakerCamera();
+            _monitorCamera = new SpinnakerCamera();
             _behaviorBoard = new BehaviorBoard();
             _cameraController = new CameraTriggerController();
         }
@@ -2598,6 +2601,7 @@ namespace UclOpenFreeingVisionBenchmark
             _aruco1 = other._aruco1;
             _aruco2 = other._aruco2;
             _camera = other._camera;
+            _monitorCamera = other._monitorCamera;
             _behaviorBoard = other._behaviorBoard;
             _cameraController = other._cameraController;
         }
@@ -2677,6 +2681,21 @@ namespace UclOpenFreeingVisionBenchmark
         }
     
         [System.Xml.Serialization.XmlIgnoreAttribute()]
+        [Newtonsoft.Json.JsonPropertyAttribute("monitorCamera", Required=Newtonsoft.Json.Required.Always)]
+        [YamlDotNet.Serialization.YamlMemberAttribute(Alias="monitorCamera")]
+        public SpinnakerCamera MonitorCamera
+        {
+            get
+            {
+                return _monitorCamera;
+            }
+            set
+            {
+                _monitorCamera = value;
+            }
+        }
+    
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
         [Newtonsoft.Json.JsonPropertyAttribute("behaviorBoard", Required=Newtonsoft.Json.Required.Always)]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="behaviorBoard")]
         public BehaviorBoard BehaviorBoard
@@ -2723,6 +2742,7 @@ namespace UclOpenFreeingVisionBenchmark
             stringBuilder.Append("Aruco1 = " + _aruco1 + ", ");
             stringBuilder.Append("Aruco2 = " + _aruco2 + ", ");
             stringBuilder.Append("Camera = " + _camera + ", ");
+            stringBuilder.Append("MonitorCamera = " + _monitorCamera + ", ");
             stringBuilder.Append("BehaviorBoard = " + _behaviorBoard + ", ");
             stringBuilder.Append("CameraController = " + _cameraController);
             return true;

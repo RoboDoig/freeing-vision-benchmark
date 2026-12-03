@@ -10,7 +10,7 @@ from open_rigs.video import SpinnakerCamera
 from open_rigs.vision import Screen
 from open_rigs.core import Vector3
 
-trigger_frequency = 100
+trigger_frequency = 300
 
 rig = UclOpenFreeingVisionPlaneBenchmarkModel(
     root_path="../temp_data",
@@ -30,13 +30,18 @@ rig = UclOpenFreeingVisionPlaneBenchmarkModel(
         exposure_time=9208,
         binning=2
     ),
+    monitor_camera=SpinnakerCamera(
+        serial_number="25224819",
+        trigger_frequency=350,
+        exposure_time=2500,
+        binning=2
+    ),
     behavior_board=BehaviorBoard(
         port_name="COM4"
     ),
     camera_controller=CameraTriggerController(
         trigger0_frequency=trigger_frequency,
-        trigger1_frequency=trigger_frequency,
-        exposure_time=9208,
+        trigger1_frequency=350,
     )
 )
 

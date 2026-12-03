@@ -79,5 +79,6 @@ class UclOpenFreeingVisionPlaneBenchmarkModel(BaseSchema):
     aruco_1: ArucoCalibration
     aruco_2: ArucoCalibration
     camera: CalibratedSpinnakerCamera
+    monitor_camera: SpinnakerCamera
     behavior_board: BehaviorBoard
     camera_controller: CameraTriggerController

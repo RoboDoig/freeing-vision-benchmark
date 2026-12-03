@@ -9,18 +9,6 @@ using OpenTK;
 namespace UclOpenFreeingVisionBenchmark
 {
     /// <summary>
-    /// Specifies which way the marker's +x axis points along the line joining its left and right symbols.
-    /// </summary>
-    public enum MarkerXDirection
-    {
-        /// <summary>+x points from the left symbol to the right symbol.</summary>
-        LeftToRight,
-
-        /// <summary>+x points from the right symbol to the left symbol.</summary>
-        RightToLeft
-    }
-
-    /// <summary>
     /// The pose of a marker relative to the calibrated arena (plane) frame, and the same pose in the camera frame.
     /// </summary>
     /// <remarks>
@@ -119,9 +107,9 @@ namespace UclOpenFreeingVisionBenchmark
     /// <para>
     /// Two-point input: (left, right, fit), where left and right are <see cref="ProjectToPlane"/> results for the
     /// marker's left and right symbols (projected with the marker's height) and fit is the <see cref="RigidFit"/>
-    /// they were projected with. The origin is their midpoint (the centre symbol), +x points from left to right
-    /// (or right to left, see <see cref="ComputeMarkerPose.XDirection"/>), and +z is the arena normal, i.e. the
-    /// marker is assumed to lie flat on the plane.
+    /// they were projected with. The origin is their midpoint (the centre symbol), +x points from left to right,
+    /// rotated about the arena normal by <see cref="ComputeMarkerPose.HeadingOffset"/>, and +z is the arena
+    /// normal, i.e. the marker is assumed to lie flat on the plane.
     /// </para>
     /// <para>
     /// View-matrix input: (MarkerViewMatrix, fit). The marker-to-camera matrix is expressed in the arena frame using
@@ -141,18 +129,18 @@ namespace UclOpenFreeingVisionBenchmark
     {
         const double MinSeparation = 1e-9;
 
-        [Description("The direction of the marker's +x axis for the two-point input: from the left symbol to the right symbol, or the reverse. Reversing it rotates the pose by 180 degrees about the arena normal. Ignored for the view-matrix input.")]
-        public MarkerXDirection XDirection { get; set; }
+        [Description("Rotation, in degrees, applied to the marker's heading about the arena normal for the two-point input. Positive is anticlockwise from arena +x towards arena +y. At 0, +x points from the left symbol to the right symbol. Ignored for the view-matrix input.")]
+        public double HeadingOffset { get; set; }
 
         public IObservable<MarkerPose> Process(IObservable<Tuple<PlaneProjection, PlaneProjection, RigidFit>> source)
         {
-            return source.Select(input => FromPoints(input.Item1, input.Item2, input.Item3, XDirection));
+            return source.Select(input => FromPoints(input.Item1, input.Item2, input.Item3, HeadingOffset));
         }
 
         // Shape produced by Zip(left, right) followed by WithLatestFrom(fit).
         public IObservable<MarkerPose> Process(IObservable<Tuple<Tuple<PlaneProjection, PlaneProjection>, RigidFit>> source)
         {
-            return source.Select(input => FromPoints(input.Item1.Item1, input.Item1.Item2, input.Item2, XDirection));
+            return source.Select(input => FromPoints(input.Item1.Item1, input.Item1.Item2, input.Item2, HeadingOffset));
         }
 
         public IObservable<MarkerPose> Process(IObservable<Tuple<Matrix4, RigidFit>> source)
@@ -160,7 +148,7 @@ namespace UclOpenFreeingVisionBenchmark
             return source.Select(input => FromViewMatrix(input.Item1, input.Item2));
         }
 
-        internal static MarkerPose FromPoints(PlaneProjection left, PlaneProjection right, RigidFit fit, MarkerXDirection xDirection = MarkerXDirection.LeftToRight)
+        internal static MarkerPose FromPoints(PlaneProjection left, PlaneProjection right, RigidFit fit, double headingOffsetDegrees = 0.0)
         {
             if (fit == null || left == null || right == null || !left.Valid || !right.Valid)
             {
@@ -169,15 +157,16 @@ namespace UclOpenFreeingVisionBenchmark
 
             var l = left.PlanePosition;
             var r = right.PlanePosition;
-            var sign = xDirection == MarkerXDirection.RightToLeft ? -1.0 : 1.0;
-            var dx = sign * (r.X - l.X);
-            var dy = sign * (r.Y - l.Y);
+            var dx = r.X - l.X;
+            var dy = r.Y - l.Y;
             if (Math.Sqrt(dx * dx + dy * dy) < MinSeparation)
             {
                 return MarkerPose.Invalid();
             }
 
-            var heading = Math.Atan2(dy, dx);
+            // Offset the heading and wrap it back into (-π, π].
+            var heading = Math.Atan2(dy, dx) + headingOffsetDegrees * Math.PI / 180.0;
+            heading = Math.Atan2(Math.Sin(heading), Math.Cos(heading));
             var c = Math.Cos(heading);
             var s = Math.Sin(heading);
             var rotation = new double[,]
