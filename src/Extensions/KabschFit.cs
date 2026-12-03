@@ -64,6 +64,32 @@ namespace UclOpenFreeingVisionBenchmark
         /// </summary>
         public double ScaleRatio { get; set; }
 
+        /// <summary>
+        /// Creates a fit from a rotation matrix (row-major) and translation, filling in the derived
+        /// <see cref="RotationVector"/>, <see cref="Normal"/>, <see cref="Transform"/> and
+        /// <see cref="InverseTransform"/>. Diagnostics are left at their defaults.
+        /// </summary>
+        internal static RigidFit Create(double[,] rotation, Vector3d translation)
+        {
+            var r = rotation;
+            var t = translation;
+            var transform = new Matrix4(
+                (float)r[0, 0], (float)r[1, 0], (float)r[2, 0], 0f,
+                (float)r[0, 1], (float)r[1, 1], (float)r[2, 1], 0f,
+                (float)r[0, 2], (float)r[1, 2], (float)r[2, 2], 0f,
+                (float)t.X, (float)t.Y, (float)t.Z, 1f);
+
+            return new RigidFit
+            {
+                Rotation = r,
+                Translation = t,
+                RotationVector = KabschFit.ToRotationVector(r),
+                Normal = new Vector3d(r[0, 2], r[1, 2], r[2, 2]),
+                Transform = transform,
+                InverseTransform = Matrix4.Invert(transform)
+            };
+        }
+
         /// <summary>Transforms a reference-frame point into the measured frame using the fit.</summary>
         public Vector3d ToMeasured(Vector3d reference)
         {
@@ -303,27 +329,12 @@ namespace UclOpenFreeingVisionBenchmark
             var referenceSpread = pc.Enumerate().Sum(x => x * x);
             var scaleRatio = referenceSpread > 0 ? (s[0] + s[1] + d * s[2]) / referenceSpread : double.NaN;
 
-            var r2 = rotation.ToArray();
-            var t = new Vector3d(translation[0], translation[1], translation[2]);
-            var transform = new Matrix4(
-                (float)r2[0, 0], (float)r2[1, 0], (float)r2[2, 0], 0f,
-                (float)r2[0, 1], (float)r2[1, 1], (float)r2[2, 1], 0f,
-                (float)r2[0, 2], (float)r2[1, 2], (float)r2[2, 2], 0f,
-                (float)t.X, (float)t.Y, (float)t.Z, 1f);
-
-            return new RigidFit
-            {
-                Rotation = r2,
-                Translation = t,
-                RotationVector = ToRotationVector(r2),
-                Normal = new Vector3d(r2[0, 2], r2[1, 2], r2[2, 2]),
-                Transform = transform,
-                InverseTransform = Matrix4.Invert(transform),
-                Residuals = residuals,
-                RmsResidual = Math.Sqrt(residuals.Sum(x => x * x) / n),
-                MaxResidual = residuals.Max(),
-                ScaleRatio = scaleRatio
-            };
+            var fit = RigidFit.Create(rotation.ToArray(), new Vector3d(translation[0], translation[1], translation[2]));
+            fit.Residuals = residuals;
+            fit.RmsResidual = Math.Sqrt(residuals.Sum(x => x * x) / n);
+            fit.MaxResidual = residuals.Max();
+            fit.ScaleRatio = scaleRatio;
+            return fit;
         }
 
         static double Component(Vector3d point, int index)
@@ -332,7 +343,7 @@ namespace UclOpenFreeingVisionBenchmark
         }
 
         // Rotation matrix -> Rodrigues vector via a quaternion (Shepperd's method), robust for all angles.
-        static Vector3d ToRotationVector(double[,] r)
+        internal static Vector3d ToRotationVector(double[,] r)
         {
             double w, x, y, z;
             var trace = r[0, 0] + r[1, 1] + r[2, 2];
