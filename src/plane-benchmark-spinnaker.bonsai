@@ -6,13 +6,13 @@
                  xmlns:p1="clr-namespace:UclOpenFreeingVisionBenchmark;assembly=Extensions"
                  xmlns:gl="clr-namespace:Bonsai.Shaders;assembly=Bonsai.Shaders"
                  xmlns:res="clr-namespace:Bonsai.Resources;assembly=Bonsai.System"
-                 xmlns:p2="clr-namespace:OpenRigs.Core;assembly=OpenRigs.Core"
+                 xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                 xmlns:p2="clr-namespace:OpenCV.Net;assembly=OpenCV.Net"
+                 xmlns:p3="clr-namespace:OpenRigs.Core;assembly=OpenRigs.Core"
                  xmlns:cv="clr-namespace:Bonsai.Vision;assembly=Bonsai.Vision"
                  xmlns:wie="clr-namespace:Bonsai.Windows.Input;assembly=Bonsai.Windows.Input"
-                 xmlns:p3="clr-namespace:;assembly=Extensions"
-                 xmlns:sys="clr-namespace:System;assembly=mscorlib"
-                 xmlns:p4="clr-namespace:OpenTK;assembly=OpenTK"
                  xmlns:aruco="clr-namespace:Bonsai.Aruco;assembly=Bonsai.Aruco"
+                 xmlns:p4="clr-namespace:;assembly=Extensions"
                  xmlns:sleap="clr-namespace:Bonsai.Sleap;assembly=Bonsai.Sleap"
                  xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
                  xmlns="https://bonsai-rx.org/2018/workflow">
@@ -247,18 +247,46 @@
                       <Property Name="Height" />
                     </PropertyMappings>
                   </Expression>
+                  <Expression xsi:type="rx:BehaviorSubject" TypeArguments="sys:Tuple(p2:Point3d,p2:Point3d)">
+                    <rx:Name>ViewOffset</rx:Name>
+                  </Expression>
+                  <Expression xsi:type="MemberSelector">
+                    <Selector>Item1</Selector>
+                  </Expression>
+                  <Expression xsi:type="PropertyMapping">
+                    <PropertyMappings>
+                      <Property Name="Rotation" />
+                    </PropertyMappings>
+                  </Expression>
+                  <Expression xsi:type="MemberSelector">
+                    <Selector>Item2</Selector>
+                  </Expression>
+                  <Expression xsi:type="Add">
+                    <Operand xsi:type="WorkflowProperty" TypeArguments="p2:Point3d">
+                      <Value>
+                        <X>0</X>
+                        <Y>0</Y>
+                        <Z>0</Z>
+                      </Value>
+                    </Operand>
+                  </Expression>
+                  <Expression xsi:type="PropertyMapping">
+                    <PropertyMappings>
+                      <Property Name="Translation" />
+                    </PropertyMappings>
+                  </Expression>
                   <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
                     <Width>0.596841</Width>
                     <Height>0.335723042</Height>
                     <Rotation>
-                      <X>0</X>
-                      <Y>0</Y>
-                      <Z>0</Z>
+                      <X>-13.439425989243821</X>
+                      <Y>94.183588993759358</Y>
+                      <Z>14.89033319255201</Z>
                     </Rotation>
                     <Translation>
-                      <X>0</X>
-                      <Y>0</Y>
-                      <Z>0</Z>
+                      <X>0.14785920381546019</X>
+                      <Y>0.038259375095367421</Y>
+                      <Z>-0.11909209638834001</Z>
                     </Translation>
                   </Expression>
                   <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
@@ -328,6 +356,37 @@
                     <ShiftX>0</ShiftX>
                     <ShiftY>0</ShiftY>
                   </Expression>
+                  <Expression xsi:type="SubscribeSubject">
+                    <Name>DrawCall</Name>
+                  </Expression>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.DrawModel.bonsai">
+                    <TranslationX>0</TranslationX>
+                    <TranslationY>0</TranslationY>
+                    <TranslationZ>2</TranslationZ>
+                    <RotationZ>0</RotationZ>
+                    <RotationY>0</RotationY>
+                    <RotationX>0</RotationX>
+                    <ScaleX>0.35</ScaleX>
+                    <ScaleY>0.35</ScaleY>
+                    <ScaleZ>1</ScaleZ>
+                    <Ambient>
+                      <X>0</X>
+                      <Y>0</Y>
+                      <Z>0</Z>
+                    </Ambient>
+                    <Diffuse>
+                      <X>0.8</X>
+                      <Y>0.8</Y>
+                      <Z>0.8</Z>
+                    </Diffuse>
+                    <Specular>
+                      <X>0.8</X>
+                      <Y>0.8</Y>
+                      <Z>0.8</Z>
+                    </Specular>
+                    <SpecularExponent>10</SpecularExponent>
+                    <MeshName>Plane</MeshName>
+                  </Expression>
                 </Nodes>
                 <Edges>
                   <Edge From="0" To="1" Label="Source1" />
@@ -340,29 +399,37 @@
                   <Edge From="8" To="9" Label="Source1" />
                   <Edge From="9" To="10" Label="Source1" />
                   <Edge From="10" To="11" Label="Source1" />
-                  <Edge From="11" To="18" Label="Source1" />
+                  <Edge From="11" To="24" Label="Source1" />
                   <Edge From="12" To="13" Label="Source1" />
                   <Edge From="13" To="14" Label="Source1" />
-                  <Edge From="14" To="18" Label="Source2" />
+                  <Edge From="14" To="24" Label="Source2" />
                   <Edge From="15" To="16" Label="Source1" />
                   <Edge From="16" To="17" Label="Source1" />
-                  <Edge From="17" To="18" Label="Source3" />
+                  <Edge From="17" To="24" Label="Source3" />
                   <Edge From="18" To="19" Label="Source1" />
+                  <Edge From="18" To="21" Label="Source1" />
                   <Edge From="19" To="20" Label="Source1" />
+                  <Edge From="20" To="24" Label="Source4" />
                   <Edge From="21" To="22" Label="Source1" />
-                  <Edge From="22" To="34" Label="Source1" />
-                  <Edge From="23" To="24" Label="Source1" />
-                  <Edge From="23" To="26" Label="Source1" />
+                  <Edge From="22" To="23" Label="Source1" />
+                  <Edge From="23" To="24" Label="Source5" />
                   <Edge From="24" To="25" Label="Source1" />
-                  <Edge From="25" To="34" Label="Source2" />
-                  <Edge From="26" To="27" Label="Source1" />
-                  <Edge From="27" To="34" Label="Source3" />
-                  <Edge From="28" To="29" Label="Source1" />
+                  <Edge From="25" To="26" Label="Source1" />
+                  <Edge From="27" To="28" Label="Source1" />
+                  <Edge From="28" To="40" Label="Source1" />
                   <Edge From="29" To="30" Label="Source1" />
-                  <Edge From="30" To="34" Label="Source4" />
-                  <Edge From="31" To="32" Label="Source1" />
+                  <Edge From="29" To="32" Label="Source1" />
+                  <Edge From="30" To="31" Label="Source1" />
+                  <Edge From="31" To="40" Label="Source2" />
                   <Edge From="32" To="33" Label="Source1" />
-                  <Edge From="33" To="34" Label="Source5" />
+                  <Edge From="33" To="40" Label="Source3" />
+                  <Edge From="34" To="35" Label="Source1" />
+                  <Edge From="35" To="36" Label="Source1" />
+                  <Edge From="36" To="40" Label="Source4" />
+                  <Edge From="37" To="38" Label="Source1" />
+                  <Edge From="38" To="39" Label="Source1" />
+                  <Edge From="39" To="40" Label="Source5" />
+                  <Edge From="41" To="42" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
@@ -496,8 +563,8 @@
                     <Name>Source1</Name>
                   </Expression>
                   <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="p2:GroupByTime">
-                      <p2:ChunkSize>1</p2:ChunkSize>
+                    <Combinator xsi:type="p3:GroupByTime">
+                      <p3:ChunkSize>1</p3:ChunkSize>
                     </Combinator>
                   </Expression>
                   <Expression xsi:type="ExternalizedMapping">
@@ -549,7 +616,7 @@
                                 </Combinator>
                               </Expression>
                               <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="p2:StripSubstring" />
+                                <Combinator xsi:type="p3:StripSubstring" />
                               </Expression>
                               <Expression xsi:type="ExternalizedMapping">
                                 <Property Name="Value" DisplayName="Extension" Description="The file extension" />
@@ -594,7 +661,7 @@
                           </PropertyMappings>
                         </Expression>
                         <Expression xsi:type="io:CsvWriter">
-                          <io:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T15-58-08\VideoData\VideoData.csv</io:FileName>
+                          <io:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T18-10-56\VideoData\VideoData.csv</io:FileName>
                           <io:Append>false</io:Append>
                           <io:Overwrite>false</io:Overwrite>
                           <io:Suffix>None</io:Suffix>
@@ -630,7 +697,7 @@
                                 </Combinator>
                               </Expression>
                               <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="p2:StripSubstring" />
+                                <Combinator xsi:type="p3:StripSubstring" />
                               </Expression>
                               <Expression xsi:type="ExternalizedMapping">
                                 <Property Name="Value" DisplayName="Extension" Description="The file extension" />
@@ -679,7 +746,7 @@
                         </Expression>
                         <Expression xsi:type="Combinator">
                           <Combinator xsi:type="cv:VideoWriter">
-                            <cv:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T15-58-08\VideoData\VideoData.avi</cv:FileName>
+                            <cv:FileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\ses-001_date-2026-12-03T18-10-56\VideoData\VideoData.avi</cv:FileName>
                             <cv:Suffix>None</cv:Suffix>
                             <cv:Buffered>true</cv:Buffered>
                             <cv:Overwrite>false</cv:Overwrite>
@@ -767,12 +834,508 @@
       <Expression xsi:type="rx:PublishSubject">
         <Name>CameraFeed</Name>
       </Expression>
+      <Expression xsi:type="Disable">
+        <Builder xsi:type="GroupWorkflow">
+          <Name>ArenaFit</Name>
+          <Workflow>
+            <Nodes>
+              <Expression xsi:type="SubscribeSubject">
+                <Name>CameraFeed</Name>
+              </Expression>
+              <Expression xsi:type="SubscribeSubject">
+                <Name>RigSchema</Name>
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Camera.CalibrationFile</Selector>
+              </Expression>
+              <Expression xsi:type="PropertyMapping">
+                <PropertyMappings>
+                  <Property Name="CameraParameters" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:DetectMarkers">
+                  <aruco:CameraParameters>intrinsics/camera_25170682/2026-11-20/2026-11-20T15-30-35_intrinsics.yml</aruco:CameraParameters>
+                  <aruco:ThresholdMethod>AdaptiveThreshold</aruco:ThresholdMethod>
+                  <aruco:Param1>9</aruco:Param1>
+                  <aruco:Param2>13</aruco:Param2>
+                  <aruco:MinSize>0.01</aruco:MinSize>
+                  <aruco:MaxSize>0.5</aruco:MaxSize>
+                  <aruco:CornerRefinement>Lines</aruco:CornerRefinement>
+                  <aruco:MarkerSize>0.04</aruco:MarkerSize>
+                  <aruco:SetYPerpendicular>false</aruco:SetYPerpendicular>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:SelectMarker">
+                  <aruco:Id>10</aruco:Id>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:MarkerViewMatrix" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:ExtrinsicsTransform" />
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Item2</Selector>
+              </Expression>
+              <Expression xsi:type="InputMapping">
+                <PropertyMappings>
+                  <Property Name="X" Selector="X" />
+                  <Property Name="Y" Selector="Y" />
+                  <Property Name="Z" Selector="Z" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:CreateVector3">
+                  <gl:X>-0.132166892</gl:X>
+                  <gl:Y>0.15565</gl:Y>
+                  <gl:Z>-1.22398579</gl:Z>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:RobustAverage">
+                  <p1:Count>100</p1:Count>
+                  <p1:Skip xsi:nil="true" />
+                  <p1:Method>Mean</p1:Method>
+                  <p1:OutlierThreshold>3</p1:OutlierThreshold>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:SelectMarker">
+                  <aruco:Id>11</aruco:Id>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:MarkerViewMatrix" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:ExtrinsicsTransform" />
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Item2</Selector>
+              </Expression>
+              <Expression xsi:type="InputMapping">
+                <PropertyMappings>
+                  <Property Name="X" Selector="X" />
+                  <Property Name="Y" Selector="Y" />
+                  <Property Name="Z" Selector="Z" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:CreateVector3">
+                  <gl:X>-0.127299115</gl:X>
+                  <gl:Y>0.00156577444</gl:Y>
+                  <gl:Z>-1.21098876</gl:Z>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:RobustAverage">
+                  <p1:Count>100</p1:Count>
+                  <p1:Skip xsi:nil="true" />
+                  <p1:Method>Mean</p1:Method>
+                  <p1:OutlierThreshold>3</p1:OutlierThreshold>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:SelectMarker">
+                  <aruco:Id>12</aruco:Id>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:MarkerViewMatrix" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:ExtrinsicsTransform" />
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Item2</Selector>
+              </Expression>
+              <Expression xsi:type="InputMapping">
+                <PropertyMappings>
+                  <Property Name="X" Selector="X" />
+                  <Property Name="Y" Selector="Y" />
+                  <Property Name="Z" Selector="Z" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:CreateVector3">
+                  <gl:X>0.108305596</gl:X>
+                  <gl:Y>0.008556339</gl:Y>
+                  <gl:Z>-1.21201777</gl:Z>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:RobustAverage">
+                  <p1:Count>100</p1:Count>
+                  <p1:Skip xsi:nil="true" />
+                  <p1:Method>Mean</p1:Method>
+                  <p1:OutlierThreshold>3</p1:OutlierThreshold>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:SelectMarker">
+                  <aruco:Id>13</aruco:Id>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:MarkerViewMatrix" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:ExtrinsicsTransform" />
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Item2</Selector>
+              </Expression>
+              <Expression xsi:type="InputMapping">
+                <PropertyMappings>
+                  <Property Name="X" Selector="X" />
+                  <Property Name="Y" Selector="Y" />
+                  <Property Name="Z" Selector="Z" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:CreateVector3">
+                  <gl:X>0.10356231</gl:X>
+                  <gl:Y>0.162517428</gl:Y>
+                  <gl:Z>-1.22042489</gl:Z>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:RobustAverage">
+                  <p1:Count>100</p1:Count>
+                  <p1:Skip xsi:nil="true" />
+                  <p1:Method>Mean</p1:Method>
+                  <p1:OutlierThreshold>3</p1:OutlierThreshold>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="rx:Zip" />
+              </Expression>
+              <Expression xsi:type="rx:PublishSubject">
+                <Name>MarkerCentroids</Name>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:KabschFit">
+                  <p1:ReferenceFileName>..\markers\calibration_sheet.json</p1:ReferenceFileName>
+                  <p1:MarkerIds>
+                    <p1:int>10</p1:int>
+                    <p1:int>11</p1:int>
+                    <p1:int>12</p1:int>
+                    <p1:int>13</p1:int>
+                  </p1:MarkerIds>
+                  <p1:ReferenceScale>1</p1:ReferenceScale>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="rx:Take">
+                  <rx:Count>1</rx:Count>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:SelectMarker">
+                  <aruco:Id>2</aruco:Id>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="aruco:MarkerViewMatrix" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:ExtrinsicsTransform" />
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Item1</Selector>
+              </Expression>
+              <Expression xsi:type="InputMapping">
+                <PropertyMappings>
+                  <Property Name="X" Selector="X" />
+                  <Property Name="Y" Selector="Y" />
+                  <Property Name="Z" Selector="Z" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:CreateVector3">
+                  <gl:X>-1.05153072</gl:X>
+                  <gl:Y>1.02146149</gl:Y>
+                  <gl:Z>1.33324432</gl:Z>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:RobustAverage">
+                  <p1:Count>100</p1:Count>
+                  <p1:Skip xsi:nil="true" />
+                  <p1:Method>Mean</p1:Method>
+                  <p1:OutlierThreshold>3</p1:OutlierThreshold>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="MemberSelector">
+                <Selector>Item2</Selector>
+              </Expression>
+              <Expression xsi:type="InputMapping">
+                <PropertyMappings>
+                  <Property Name="X" Selector="X" />
+                  <Property Name="Y" Selector="Y" />
+                  <Property Name="Z" Selector="Z" />
+                </PropertyMappings>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="gl:CreateVector3">
+                  <gl:X>0.00319552748</gl:X>
+                  <gl:Y>-0.06532741</gl:Y>
+                  <gl:Z>-1.06227946</gl:Z>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="p1:RobustAverage">
+                  <p1:Count>100</p1:Count>
+                  <p1:Skip xsi:nil="true" />
+                  <p1:Method>Mean</p1:Method>
+                  <p1:OutlierThreshold>3</p1:OutlierThreshold>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="rx:Zip" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="rx:Take">
+                  <rx:Count>1</rx:Count>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="rx:Zip" />
+              </Expression>
+              <Expression xsi:type="Combinator">
+                <Combinator xsi:type="rx:Take">
+                  <rx:Count>1</rx:Count>
+                </Combinator>
+              </Expression>
+              <Expression xsi:type="WorkflowOutput" />
+            </Nodes>
+            <Edges>
+              <Edge From="0" To="4" Label="Source1" />
+              <Edge From="1" To="2" Label="Source1" />
+              <Edge From="2" To="3" Label="Source1" />
+              <Edge From="3" To="4" Label="Source2" />
+              <Edge From="4" To="5" Label="Source1" />
+              <Edge From="4" To="12" Label="Source1" />
+              <Edge From="4" To="19" Label="Source1" />
+              <Edge From="4" To="26" Label="Source1" />
+              <Edge From="4" To="37" Label="Source1" />
+              <Edge From="5" To="6" Label="Source1" />
+              <Edge From="6" To="7" Label="Source1" />
+              <Edge From="7" To="8" Label="Source1" />
+              <Edge From="8" To="9" Label="Source1" />
+              <Edge From="9" To="10" Label="Source1" />
+              <Edge From="10" To="11" Label="Source1" />
+              <Edge From="11" To="33" Label="Source1" />
+              <Edge From="12" To="13" Label="Source1" />
+              <Edge From="13" To="14" Label="Source1" />
+              <Edge From="14" To="15" Label="Source1" />
+              <Edge From="15" To="16" Label="Source1" />
+              <Edge From="16" To="17" Label="Source1" />
+              <Edge From="17" To="18" Label="Source1" />
+              <Edge From="18" To="33" Label="Source2" />
+              <Edge From="19" To="20" Label="Source1" />
+              <Edge From="20" To="21" Label="Source1" />
+              <Edge From="21" To="22" Label="Source1" />
+              <Edge From="22" To="23" Label="Source1" />
+              <Edge From="23" To="24" Label="Source1" />
+              <Edge From="24" To="25" Label="Source1" />
+              <Edge From="25" To="33" Label="Source3" />
+              <Edge From="26" To="27" Label="Source1" />
+              <Edge From="27" To="28" Label="Source1" />
+              <Edge From="28" To="29" Label="Source1" />
+              <Edge From="29" To="30" Label="Source1" />
+              <Edge From="30" To="31" Label="Source1" />
+              <Edge From="31" To="32" Label="Source1" />
+              <Edge From="32" To="33" Label="Source4" />
+              <Edge From="33" To="34" Label="Source1" />
+              <Edge From="34" To="35" Label="Source1" />
+              <Edge From="35" To="36" Label="Source1" />
+              <Edge From="36" To="50" Label="Source1" />
+              <Edge From="37" To="38" Label="Source1" />
+              <Edge From="38" To="39" Label="Source1" />
+              <Edge From="39" To="40" Label="Source1" />
+              <Edge From="39" To="44" Label="Source1" />
+              <Edge From="40" To="41" Label="Source1" />
+              <Edge From="41" To="42" Label="Source1" />
+              <Edge From="42" To="43" Label="Source1" />
+              <Edge From="43" To="48" Label="Source1" />
+              <Edge From="44" To="45" Label="Source1" />
+              <Edge From="45" To="46" Label="Source1" />
+              <Edge From="46" To="47" Label="Source1" />
+              <Edge From="47" To="48" Label="Source2" />
+              <Edge From="48" To="49" Label="Source1" />
+              <Edge From="49" To="50" Label="Source2" />
+              <Edge From="50" To="51" Label="Source1" />
+              <Edge From="51" To="52" Label="Source1" />
+            </Edges>
+          </Workflow>
+        </Builder>
+      </Expression>
+      <Expression xsi:type="Disable">
+        <Builder xsi:type="MemberSelector">
+          <Selector>Item1</Selector>
+        </Builder>
+      </Expression>
+      <Expression xsi:type="Disable">
+        <Builder xsi:type="Combinator">
+          <Combinator xsi:type="p1:SaveRigidFit">
+            <p1:FileName>arena/ArenaPose.json</p1:FileName>
+          </Combinator>
+        </Builder>
+      </Expression>
+      <Expression xsi:type="Disable">
+        <Builder xsi:type="MemberSelector">
+          <Selector>Item2</Selector>
+        </Builder>
+      </Expression>
+      <Expression xsi:type="Disable">
+        <Builder xsi:type="io:CsvWriter">
+          <io:FileName>arena/screen-pose.csv</io:FileName>
+          <io:Append>false</io:Append>
+          <io:Overwrite>true</io:Overwrite>
+          <io:Suffix>None</io:Suffix>
+          <io:IncludeHeader>false</io:IncludeHeader>
+          <io:Selector>Item1.X,Item1.Y,Item1.Z,Item2.X,Item2.Y,Item2.Z</io:Selector>
+        </Builder>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>LoadFit</Name>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="p1:LoadRigidFit">
+                <p1:FileName>arena\ArenaPose.json</p1:FileName>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Take">
+                <rx:Count>1</rx:Count>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="rx:AsyncSubject">
+              <Name>ArenaFit</Name>
+            </Expression>
+            <Expression xsi:type="io:CsvReader">
+              <io:FileName>arena\screen-pose.csv</io:FileName>
+              <io:ListSeparator>,</io:ListSeparator>
+              <io:ScanPattern>%d</io:ScanPattern>
+              <io:SkipRows>0</io:SkipRows>
+            </Expression>
+            <Expression xsi:type="Index">
+              <Operand xsi:type="IntProperty">
+                <Value>0</Value>
+              </Operand>
+            </Expression>
+            <Expression xsi:type="Index">
+              <Operand xsi:type="IntProperty">
+                <Value>1</Value>
+              </Operand>
+            </Expression>
+            <Expression xsi:type="Index">
+              <Operand xsi:type="IntProperty">
+                <Value>2</Value>
+              </Operand>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Zip" />
+            </Expression>
+            <Expression xsi:type="InputMapping">
+              <PropertyMappings>
+                <Property Name="X" Selector="Item1" />
+                <Property Name="Y" Selector="Item2" />
+                <Property Name="Z" Selector="Item3" />
+              </PropertyMappings>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="cv:CreatePoint3d">
+                <cv:X>-1.0513474345207214</cv:X>
+                <cv:Y>1.0210882186889649</cv:Y>
+                <cv:Z>1.3332866251468658</cv:Z>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="Index">
+              <Operand xsi:type="IntProperty">
+                <Value>3</Value>
+              </Operand>
+            </Expression>
+            <Expression xsi:type="Index">
+              <Operand xsi:type="IntProperty">
+                <Value>4</Value>
+              </Operand>
+            </Expression>
+            <Expression xsi:type="Index">
+              <Operand xsi:type="IntProperty">
+                <Value>5</Value>
+              </Operand>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Zip" />
+            </Expression>
+            <Expression xsi:type="InputMapping">
+              <PropertyMappings>
+                <Property Name="X" Selector="Item1" />
+                <Property Name="Y" Selector="Item2" />
+                <Property Name="Z" Selector="Item3" />
+              </PropertyMappings>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="cv:CreatePoint3d">
+                <cv:X>0.0031949083113835919</cv:X>
+                <cv:Y>-0.065295594516727659</cv:Y>
+                <cv:Z>-1.062209008799659</cv:Z>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Zip" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:ExtrinsicsTransform" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Take">
+                <rx:Count>1</rx:Count>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="rx:AsyncSubject">
+              <Name>ScreenPose</Name>
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="3" To="4" Label="Source1" />
+            <Edge From="3" To="5" Label="Source1" />
+            <Edge From="3" To="6" Label="Source1" />
+            <Edge From="3" To="10" Label="Source1" />
+            <Edge From="3" To="11" Label="Source1" />
+            <Edge From="3" To="12" Label="Source1" />
+            <Edge From="4" To="7" Label="Source1" />
+            <Edge From="5" To="7" Label="Source2" />
+            <Edge From="6" To="7" Label="Source3" />
+            <Edge From="7" To="8" Label="Source1" />
+            <Edge From="8" To="9" Label="Source1" />
+            <Edge From="9" To="16" Label="Source1" />
+            <Edge From="10" To="13" Label="Source1" />
+            <Edge From="11" To="13" Label="Source2" />
+            <Edge From="12" To="13" Label="Source3" />
+            <Edge From="13" To="14" Label="Source1" />
+            <Edge From="14" To="15" Label="Source1" />
+            <Edge From="15" To="16" Label="Source2" />
+            <Edge From="16" To="17" Label="Source1" />
+            <Edge From="17" To="18" Label="Source1" />
+            <Edge From="18" To="19" Label="Source1" />
+          </Edges>
+        </Workflow>
+      </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="p3:CreateRect">
-          <p3:X>0</p3:X>
-          <p3:Y>0</p3:Y>
-          <p3:Width>0</p3:Width>
-          <p3:Height>0</p3:Height>
+        <Combinator xsi:type="p4:CreateRect">
+          <p4:X>200</p4:X>
+          <p4:Y>150</p4:Y>
+          <p4:Width>150</p4:Width>
+          <p4:Height>150</p4:Height>
         </Combinator>
       </Expression>
       <Expression xsi:type="Combinator">
@@ -791,668 +1354,348 @@
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="cv:CreatePoint2f">
-          <cv:X>0</cv:X>
-          <cv:Y>0</cv:Y>
+          <cv:X>200</cv:X>
+          <cv:Y>150</cv:Y>
         </Combinator>
       </Expression>
       <Expression xsi:type="rx:AsyncSubject">
         <Name>CropOffset</Name>
       </Expression>
-      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="p1:RigidFit">
-        <rx:Name>ArenaFit</rx:Name>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>CameraFeed</Name>
       </Expression>
-      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="sys:Tuple(p4:Vector3d,p4:Vector3d)">
-        <rx:Name>MonitorPost</rx:Name>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>CropRect</Name>
       </Expression>
-      <Expression xsi:type="Unit" />
-      <Expression xsi:type="rx:SelectMany">
-        <Name>ArenaFit</Name>
-        <Workflow>
-          <Nodes>
-            <Expression xsi:type="WorkflowInput">
-              <Name>Source1</Name>
-            </Expression>
-            <Expression xsi:type="SubscribeSubject">
-              <Name>CameraFeed</Name>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:DetectMarkers">
-                <aruco:CameraParameters>intrinsics\camera_25224819\2026-11-19\2026-11-19T13-6-11_intrinsics.yml</aruco:CameraParameters>
-                <aruco:ThresholdMethod>AdaptiveThreshold</aruco:ThresholdMethod>
-                <aruco:Param1>9</aruco:Param1>
-                <aruco:Param2>13</aruco:Param2>
-                <aruco:MinSize>0.01</aruco:MinSize>
-                <aruco:MaxSize>0.5</aruco:MaxSize>
-                <aruco:CornerRefinement>Lines</aruco:CornerRefinement>
-                <aruco:MarkerSize>0.04</aruco:MarkerSize>
-                <aruco:SetYPerpendicular>false</aruco:SetYPerpendicular>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:SelectMarker">
-                <aruco:Id>10</aruco:Id>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:MarkerViewMatrix" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:ExtrinsicsTransform" />
-            </Expression>
-            <Expression xsi:type="MemberSelector">
-              <Selector>Item2</Selector>
-            </Expression>
-            <Expression xsi:type="InputMapping">
-              <PropertyMappings>
-                <Property Name="X" Selector="X" />
-                <Property Name="Y" Selector="Y" />
-                <Property Name="Z" Selector="Z" />
-              </PropertyMappings>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:CreateVector3">
-                <gl:X>-0.13244915</gl:X>
-                <gl:Y>0.1456394</gl:Y>
-                <gl:Z>-0.392697543</gl:Z>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:RobustAverage">
-                <p1:Count>100</p1:Count>
-                <p1:Skip xsi:nil="true" />
-                <p1:Method>Mean</p1:Method>
-                <p1:OutlierThreshold>3</p1:OutlierThreshold>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:SelectMarker">
-                <aruco:Id>11</aruco:Id>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:MarkerViewMatrix" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:ExtrinsicsTransform" />
-            </Expression>
-            <Expression xsi:type="MemberSelector">
-              <Selector>Item2</Selector>
-            </Expression>
-            <Expression xsi:type="InputMapping">
-              <PropertyMappings>
-                <Property Name="X" Selector="X" />
-                <Property Name="Y" Selector="Y" />
-                <Property Name="Z" Selector="Z" />
-              </PropertyMappings>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:CreateVector3">
-                <gl:X>-0.1270423</gl:X>
-                <gl:Y>-0.008568726</gl:Y>
-                <gl:Z>-0.3874051</gl:Z>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:RobustAverage">
-                <p1:Count>100</p1:Count>
-                <p1:Skip xsi:nil="true" />
-                <p1:Method>Mean</p1:Method>
-                <p1:OutlierThreshold>3</p1:OutlierThreshold>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:SelectMarker">
-                <aruco:Id>12</aruco:Id>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:MarkerViewMatrix" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:ExtrinsicsTransform" />
-            </Expression>
-            <Expression xsi:type="MemberSelector">
-              <Selector>Item2</Selector>
-            </Expression>
-            <Expression xsi:type="InputMapping">
-              <PropertyMappings>
-                <Property Name="X" Selector="X" />
-                <Property Name="Y" Selector="Y" />
-                <Property Name="Z" Selector="Z" />
-              </PropertyMappings>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:CreateVector3">
-                <gl:X>0.108418211</gl:X>
-                <gl:Y>-0.00159246917</gl:Y>
-                <gl:Z>-0.3888167</gl:Z>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:RobustAverage">
-                <p1:Count>100</p1:Count>
-                <p1:Skip xsi:nil="true" />
-                <p1:Method>Mean</p1:Method>
-                <p1:OutlierThreshold>3</p1:OutlierThreshold>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:SelectMarker">
-                <aruco:Id>13</aruco:Id>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:MarkerViewMatrix" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:ExtrinsicsTransform" />
-            </Expression>
-            <Expression xsi:type="MemberSelector">
-              <Selector>Item2</Selector>
-            </Expression>
-            <Expression xsi:type="InputMapping">
-              <PropertyMappings>
-                <Property Name="X" Selector="X" />
-                <Property Name="Y" Selector="Y" />
-                <Property Name="Z" Selector="Z" />
-              </PropertyMappings>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:CreateVector3">
-                <gl:X>0.103969678</gl:X>
-                <gl:Y>0.153013065</gl:Y>
-                <gl:Z>-0.392794341</gl:Z>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:RobustAverage">
-                <p1:Count>100</p1:Count>
-                <p1:Skip xsi:nil="true" />
-                <p1:Method>Mean</p1:Method>
-                <p1:OutlierThreshold>3</p1:OutlierThreshold>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Zip" />
-            </Expression>
-            <Expression xsi:type="rx:PublishSubject">
-              <Name>MarkerCentroids</Name>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:KabschFit">
-                <p1:ReferenceFileName>..\markers\calibration_sheet.json</p1:ReferenceFileName>
-                <p1:MarkerIds>
-                  <p1:int>10</p1:int>
-                  <p1:int>11</p1:int>
-                  <p1:int>12</p1:int>
-                  <p1:int>13</p1:int>
-                </p1:MarkerIds>
-                <p1:ReferenceScale>1</p1:ReferenceScale>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Take">
-                <rx:Count>1</rx:Count>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="MulticastSubject">
-              <Name>ArenaFit</Name>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:SelectMarker">
-                <aruco:Id>2</aruco:Id>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="aruco:MarkerViewMatrix" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:ExtrinsicsTransform" />
-            </Expression>
-            <Expression xsi:type="MemberSelector">
-              <Selector>Item1</Selector>
-            </Expression>
-            <Expression xsi:type="InputMapping">
-              <PropertyMappings>
-                <Property Name="X" Selector="X" />
-                <Property Name="Y" Selector="Y" />
-                <Property Name="Z" Selector="Z" />
-              </PropertyMappings>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:CreateVector3">
-                <gl:X>-1.16561687</gl:X>
-                <gl:Y>1.13737774</gl:Y>
-                <gl:Z>1.26476932</gl:Z>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:RobustAverage">
-                <p1:Count>100</p1:Count>
-                <p1:Skip xsi:nil="true" />
-                <p1:Method>Mean</p1:Method>
-                <p1:OutlierThreshold>3</p1:OutlierThreshold>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="MemberSelector">
-              <Selector>Item2</Selector>
-            </Expression>
-            <Expression xsi:type="InputMapping">
-              <PropertyMappings>
-                <Property Name="X" Selector="X" />
-                <Property Name="Y" Selector="Y" />
-                <Property Name="Z" Selector="Z" />
-              </PropertyMappings>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="gl:CreateVector3">
-                <gl:X>0.0032385462</gl:X>
-                <gl:Y>-0.07443188</gl:Y>
-                <gl:Z>-0.3426344</gl:Z>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="p1:RobustAverage">
-                <p1:Count>100</p1:Count>
-                <p1:Skip xsi:nil="true" />
-                <p1:Method>Mean</p1:Method>
-                <p1:OutlierThreshold>3</p1:OutlierThreshold>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Zip" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Take">
-                <rx:Count>1</rx:Count>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="MulticastSubject">
-              <Name>MonitorPost</Name>
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Zip" />
-            </Expression>
-            <Expression xsi:type="Combinator">
-              <Combinator xsi:type="rx:Take">
-                <rx:Count>1</rx:Count>
-              </Combinator>
-            </Expression>
-            <Expression xsi:type="WorkflowOutput" />
-          </Nodes>
-          <Edges>
-            <Edge From="1" To="2" Label="Source1" />
-            <Edge From="2" To="3" Label="Source1" />
-            <Edge From="2" To="10" Label="Source1" />
-            <Edge From="2" To="17" Label="Source1" />
-            <Edge From="2" To="24" Label="Source1" />
-            <Edge From="2" To="36" Label="Source1" />
-            <Edge From="3" To="4" Label="Source1" />
-            <Edge From="4" To="5" Label="Source1" />
-            <Edge From="5" To="6" Label="Source1" />
-            <Edge From="6" To="7" Label="Source1" />
-            <Edge From="7" To="8" Label="Source1" />
-            <Edge From="8" To="9" Label="Source1" />
-            <Edge From="9" To="31" Label="Source1" />
-            <Edge From="10" To="11" Label="Source1" />
-            <Edge From="11" To="12" Label="Source1" />
-            <Edge From="12" To="13" Label="Source1" />
-            <Edge From="13" To="14" Label="Source1" />
-            <Edge From="14" To="15" Label="Source1" />
-            <Edge From="15" To="16" Label="Source1" />
-            <Edge From="16" To="31" Label="Source2" />
-            <Edge From="17" To="18" Label="Source1" />
-            <Edge From="18" To="19" Label="Source1" />
-            <Edge From="19" To="20" Label="Source1" />
-            <Edge From="20" To="21" Label="Source1" />
-            <Edge From="21" To="22" Label="Source1" />
-            <Edge From="22" To="23" Label="Source1" />
-            <Edge From="23" To="31" Label="Source3" />
-            <Edge From="24" To="25" Label="Source1" />
-            <Edge From="25" To="26" Label="Source1" />
-            <Edge From="26" To="27" Label="Source1" />
-            <Edge From="27" To="28" Label="Source1" />
-            <Edge From="28" To="29" Label="Source1" />
-            <Edge From="29" To="30" Label="Source1" />
-            <Edge From="30" To="31" Label="Source4" />
-            <Edge From="31" To="32" Label="Source1" />
-            <Edge From="32" To="33" Label="Source1" />
-            <Edge From="33" To="34" Label="Source1" />
-            <Edge From="34" To="35" Label="Source1" />
-            <Edge From="35" To="50" Label="Source1" />
-            <Edge From="36" To="37" Label="Source1" />
-            <Edge From="37" To="38" Label="Source1" />
-            <Edge From="38" To="39" Label="Source1" />
-            <Edge From="38" To="43" Label="Source1" />
-            <Edge From="39" To="40" Label="Source1" />
-            <Edge From="40" To="41" Label="Source1" />
-            <Edge From="41" To="42" Label="Source1" />
-            <Edge From="42" To="47" Label="Source1" />
-            <Edge From="43" To="44" Label="Source1" />
-            <Edge From="44" To="45" Label="Source1" />
-            <Edge From="45" To="46" Label="Source1" />
-            <Edge From="46" To="47" Label="Source2" />
-            <Edge From="47" To="48" Label="Source1" />
-            <Edge From="48" To="49" Label="Source1" />
-            <Edge From="49" To="50" Label="Source2" />
-            <Edge From="50" To="51" Label="Source1" />
-            <Edge From="51" To="52" Label="Source1" />
-          </Edges>
-        </Workflow>
+      <Expression xsi:type="PropertyMapping">
+        <PropertyMappings>
+          <Property Name="RegionOfInterest" />
+        </PropertyMappings>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="rx:SelectMany">
-          <Name>PlaneProject</Name>
-          <Workflow>
-            <Nodes>
-              <Expression xsi:type="WorkflowInput">
-                <Name>Source1</Name>
-              </Expression>
-              <Expression xsi:type="SubscribeSubject">
-                <Name>CameraFeed</Name>
-              </Expression>
-              <Expression xsi:type="SubscribeSubject">
-                <Name>CropRect</Name>
-              </Expression>
-              <Expression xsi:type="PropertyMapping">
-                <PropertyMappings>
-                  <Property Name="RegionOfInterest" />
-                </PropertyMappings>
-              </Expression>
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="cv:Crop">
-                  <cv:RegionOfInterest>
-                    <cv:X>0</cv:X>
-                    <cv:Y>0</cv:Y>
-                    <cv:Width>0</cv:Width>
-                    <cv:Height>0</cv:Height>
-                  </cv:RegionOfInterest>
-                </Combinator>
-              </Expression>
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="sleap:PredictSinglePose">
-                  <sleap:ModelFileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\cropped-test\models\261202_173102.single_instance.n=97\exports\model.onnx</sleap:ModelFileName>
-                  <sleap:PartMinConfidence>0</sleap:PartMinConfidence>
-                  <sleap:InputSize xsi:nil="true" />
-                  <sleap:ColorConversion xsi:nil="true" />
-                  <sleap:ExecutionProvider>TensorRT</sleap:ExecutionProvider>
-                </Combinator>
-              </Expression>
-              <Expression xsi:type="IncludeWorkflow" Path="Bonsai.Harp:WithLatestTimestamp.bonsai">
-                <Name>BehaviorEvents</Name>
-              </Expression>
-              <Expression xsi:type="rx:PublishSubject">
-                <Name>TimestampedPose</Name>
-              </Expression>
-              <Expression xsi:type="SubscribeSubject">
-                <Name>TimestampedPose</Name>
-              </Expression>
-              <Expression xsi:type="MemberSelector">
-                <Selector>Value</Selector>
-              </Expression>
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="sleap:GetBodyPart">
-                  <sleap:Name>left</sleap:Name>
-                </Combinator>
-              </Expression>
-              <Expression xsi:type="MemberSelector">
-                <Selector>Position</Selector>
-              </Expression>
-              <Expression xsi:type="SubscribeSubject">
-                <Name>CropOffset</Name>
-              </Expression>
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="rx:WithLatestFrom" />
-              </Expression>
-              <Expression xsi:type="Add" />
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="sleap:GetBodyPart">
-                  <sleap:Name>left</sleap:Name>
-                </Combinator>
-              </Expression>
-              <Expression xsi:type="MemberSelector">
-                <Selector>Position</Selector>
-              </Expression>
-              <Expression xsi:type="SubscribeSubject">
-                <Name>CropOffset</Name>
-              </Expression>
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="rx:WithLatestFrom" />
-              </Expression>
-              <Expression xsi:type="Add" />
-              <Expression xsi:type="Combinator">
-                <Combinator xsi:type="rx:Zip" />
-              </Expression>
-              <Expression xsi:type="scr:ExpressionTransform">
-                <scr:Expression>new (
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="cv:Crop">
+          <cv:RegionOfInterest>
+            <cv:X>200</cv:X>
+            <cv:Y>150</cv:Y>
+            <cv:Width>150</cv:Width>
+            <cv:Height>150</cv:Height>
+          </cv:RegionOfInterest>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="sleap:PredictSinglePose">
+          <sleap:ModelFileName>C:\Users\Saleem Lab\source\repos\freeing-vision-benchmark\temp_data\sub-PlaneBenchmark\cropped-test\models\261202_173102.single_instance.n=97\exports\model.onnx</sleap:ModelFileName>
+          <sleap:PartMinConfidence>0</sleap:PartMinConfidence>
+          <sleap:InputSize xsi:nil="true" />
+          <sleap:ColorConversion xsi:nil="true" />
+          <sleap:ExecutionProvider>TensorRT</sleap:ExecutionProvider>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="IncludeWorkflow" Path="Bonsai.Harp:WithLatestTimestamp.bonsai">
+        <Name>BehaviorEvents</Name>
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>TimestampedPose</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>TimestampedPose</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Value</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="sleap:GetBodyPart">
+          <sleap:Name>left</sleap:Name>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Position</Selector>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>CropOffset</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:WithLatestFrom" />
+      </Expression>
+      <Expression xsi:type="Add" />
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="sleap:GetBodyPart">
+          <sleap:Name>right</sleap:Name>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Position</Selector>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>CropOffset</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:WithLatestFrom" />
+      </Expression>
+      <Expression xsi:type="Add" />
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Zip" />
+      </Expression>
+      <Expression xsi:type="scr:ExpressionTransform">
+        <scr:Expression>new (
   it.Item1 as LeftPosition,
   it.Item2 as RightPosition
 )</scr:Expression>
-              </Expression>
-              <Expression xsi:type="rx:PublishSubject">
-                <Name>MarkerPoints</Name>
-              </Expression>
-              <Expression xsi:type="WorkflowOutput" />
-            </Nodes>
-            <Edges>
-              <Edge From="1" To="4" Label="Source1" />
-              <Edge From="2" To="3" Label="Source1" />
-              <Edge From="3" To="4" Label="Source2" />
-              <Edge From="4" To="5" Label="Source1" />
-              <Edge From="5" To="6" Label="Source1" />
-              <Edge From="6" To="7" Label="Source1" />
-              <Edge From="8" To="9" Label="Source1" />
-              <Edge From="9" To="10" Label="Source1" />
-              <Edge From="9" To="15" Label="Source1" />
-              <Edge From="10" To="11" Label="Source1" />
-              <Edge From="11" To="13" Label="Source1" />
-              <Edge From="12" To="13" Label="Source2" />
-              <Edge From="13" To="14" Label="Source1" />
-              <Edge From="14" To="20" Label="Source1" />
-              <Edge From="15" To="16" Label="Source1" />
-              <Edge From="16" To="18" Label="Source1" />
-              <Edge From="17" To="18" Label="Source2" />
-              <Edge From="18" To="19" Label="Source1" />
-              <Edge From="19" To="20" Label="Source2" />
-              <Edge From="20" To="21" Label="Source1" />
-              <Edge From="21" To="22" Label="Source1" />
-              <Edge From="22" To="23" Label="Source1" />
-            </Edges>
-          </Workflow>
-        </Builder>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="SubscribeSubject">
-          <Name>MarkerPoints</Name>
-        </Builder>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>MarkerPoints</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="MemberSelector">
-          <Selector>LeftPosition</Selector>
-        </Builder>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>TimestampedPose</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="SubscribeSubject">
-          <Name>RigSchema</Name>
-        </Builder>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Seconds</Selector>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="MemberSelector">
-          <Selector>Camera.CalibrationFile</Selector>
-        </Builder>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Camera0TriggerEvents</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="PropertyMapping">
-          <PropertyMappings>
-            <Property Name="FileName" />
-          </PropertyMappings>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Skip">
+          <rx:Count>1</rx:Count>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:LoadIntrinsics">
-            <cv:FileName>intrinsics/camera_25170682/2026-11-20/2026-11-20T15-30-35_intrinsics.yml</cv:FileName>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Seconds</Selector>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="PropertyMapping">
-          <PropertyMappings>
-            <Property Name="FocalLength" Selector="FocalLength" />
-            <Property Name="PrincipalPoint" Selector="PrincipalPoint" />
-            <Property Name="RadialDistortion" Selector="RadialDistortion" />
-            <Property Name="TangentialDistortion" Selector="TangentialDistortion" />
-          </PropertyMappings>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Zip" />
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:UndistortPoints">
-            <cv:ImageSize xsi:nil="true" />
-            <cv:Alpha>0</cv:Alpha>
-            <cv:FocalLength>
-              <cv:X>1643.822509765625</cv:X>
-              <cv:Y>1643.532470703125</cv:Y>
-            </cv:FocalLength>
-            <cv:PrincipalPoint>
-              <cv:X>374.81356811523438</cv:X>
-              <cv:Y>304.28610229492188</cv:Y>
-            </cv:PrincipalPoint>
-            <cv:RadialDistortion>
-              <cv:X>-0.38337036967277527</cv:X>
-              <cv:Y>0.25049799680709839</cv:Y>
-              <cv:Z>15.761714935302734</cv:Z>
-            </cv:RadialDistortion>
-            <cv:TangentialDistortion>
-              <cv:X>-0.0037169985007494688</cv:X>
-              <cv:Y>-0.0012897111009806395</cv:Y>
-            </cv:TangentialDistortion>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="Subtract" />
+      <Expression xsi:type="SubscribeSubject">
+        <Name>MarkerPoints</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="SubscribeSubject">
-          <Name>ArenaFit</Name>
-        </Builder>
+      <Expression xsi:type="MemberSelector">
+        <Selector>LeftPosition</Selector>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="rx:CombineLatest" />
-        </Builder>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>RigSchema</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="p1:ProjectToPlane">
-            <p1:Height>0</p1:Height>
-            <p1:Convention>OpenGL</p1:Convention>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Camera.CalibrationFile</Selector>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="SubscribeSubject">
-          <Name>TimestampedPose</Name>
-        </Builder>
+      <Expression xsi:type="PropertyMapping">
+        <PropertyMappings>
+          <Property Name="FileName" />
+        </PropertyMappings>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="MemberSelector">
-          <Selector>Seconds</Selector>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="cv:LoadIntrinsics">
+          <cv:FileName>intrinsics/camera_25170682/2026-11-20/2026-11-20T15-30-35_intrinsics.yml</cv:FileName>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="SubscribeSubject">
-          <Name>Camera0TriggerEvents</Name>
-        </Builder>
+      <Expression xsi:type="PropertyMapping">
+        <PropertyMappings>
+          <Property Name="FocalLength" Selector="FocalLength" />
+          <Property Name="PrincipalPoint" Selector="PrincipalPoint" />
+          <Property Name="RadialDistortion" Selector="RadialDistortion" />
+          <Property Name="TangentialDistortion" Selector="TangentialDistortion" />
+        </PropertyMappings>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="rx:Skip">
-            <rx:Count>1</rx:Count>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="cv:UndistortPoints">
+          <cv:ImageSize xsi:nil="true" />
+          <cv:Alpha>0</cv:Alpha>
+          <cv:FocalLength>
+            <cv:X>1643.822509765625</cv:X>
+            <cv:Y>1643.532470703125</cv:Y>
+          </cv:FocalLength>
+          <cv:PrincipalPoint>
+            <cv:X>374.81356811523438</cv:X>
+            <cv:Y>304.28610229492188</cv:Y>
+          </cv:PrincipalPoint>
+          <cv:RadialDistortion>
+            <cv:X>-0.38337036967277527</cv:X>
+            <cv:Y>0.25049799680709839</cv:Y>
+            <cv:Z>15.761714935302734</cv:Z>
+          </cv:RadialDistortion>
+          <cv:TangentialDistortion>
+            <cv:X>-0.0037169985007494688</cv:X>
+            <cv:Y>-0.0012897111009806395</cv:Y>
+          </cv:TangentialDistortion>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="MemberSelector">
-          <Selector>Seconds</Selector>
-        </Builder>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>ArenaFit</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="rx:Zip" />
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:CombineLatest" />
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Subtract" />
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ProjectToPlane">
+          <p1:Height>0</p1:Height>
+          <p1:Convention>OpenGL</p1:Convention>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="SubscribeSubject">
-          <Name>CameraFeed</Name>
-        </Builder>
+      <Expression xsi:type="MemberSelector">
+        <Selector>RightPosition</Selector>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:Crop">
-            <cv:RegionOfInterest>
-              <cv:X>230</cv:X>
-              <cv:Y>0</cv:Y>
-              <cv:Width>250</cv:Width>
-              <cv:Height>300</cv:Height>
-            </cv:RegionOfInterest>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="cv:UndistortPoints">
+          <cv:ImageSize xsi:nil="true" />
+          <cv:Alpha>0</cv:Alpha>
+          <cv:FocalLength>
+            <cv:X>1643.822509765625</cv:X>
+            <cv:Y>1643.532470703125</cv:Y>
+          </cv:FocalLength>
+          <cv:PrincipalPoint>
+            <cv:X>374.81356811523438</cv:X>
+            <cv:Y>304.28610229492188</cv:Y>
+          </cv:PrincipalPoint>
+          <cv:RadialDistortion>
+            <cv:X>-0.38337036967277527</cv:X>
+            <cv:Y>0.25049799680709839</cv:Y>
+            <cv:Z>15.761714935302734</cv:Z>
+          </cv:RadialDistortion>
+          <cv:TangentialDistortion>
+            <cv:X>-0.0037169985007494688</cv:X>
+            <cv:Y>-0.0012897111009806395</cv:Y>
+          </cv:TangentialDistortion>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:Threshold">
-            <cv:ThresholdValue>20</cv:ThresholdValue>
-            <cv:MaxValue>255</cv:MaxValue>
-            <cv:ThresholdType>BinaryInv</cv:ThresholdType>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>ArenaFit</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:FindContours">
-            <cv:Mode>External</cv:Mode>
-            <cv:Method>ChainApproxNone</cv:Method>
-            <cv:Offset>
-              <cv:X>0</cv:X>
-              <cv:Y>0</cv:Y>
-            </cv:Offset>
-            <cv:MinArea xsi:nil="true" />
-            <cv:MaxArea xsi:nil="true" />
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:CombineLatest" />
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:BinaryRegionAnalysis" />
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ProjectToPlane">
+          <p1:Height>0</p1:Height>
+          <p1:Convention>OpenGL</p1:Convention>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:LargestBinaryRegion" />
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Zip" />
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="rx:Zip" />
-        </Builder>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>ArenaFit</Name>
       </Expression>
-      <Expression xsi:type="Disable">
-        <Builder xsi:type="Combinator">
-          <Combinator xsi:type="cv:CropCenter">
-            <cv:Size>
-              <cv:Width>100</cv:Width>
-              <cv:Height>100</cv:Height>
-            </cv:Size>
-            <cv:FillValue>
-              <cv:Val0>0</cv:Val0>
-              <cv:Val1>0</cv:Val1>
-              <cv:Val2>0</cv:Val2>
-              <cv:Val3>0</cv:Val3>
-            </cv:FillValue>
-          </Combinator>
-        </Builder>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:WithLatestFrom" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ComputeMarkerPose" />
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>CameraTransform</Selector>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>ScreenPose</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:WithLatestFrom" />
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>Markers</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Markers</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Item1</Selector>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Item2</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:Invert" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Zip" />
+      </Expression>
+      <Expression xsi:type="Multiply" />
+      <Expression xsi:type="SubscribeSubject">
+        <Name>RigSchema</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Aruco1.Offset</Selector>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>X</Selector>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Y</Selector>
+      </Expression>
+      <Expression xsi:type="Multiply">
+        <Operand xsi:type="DoubleProperty">
+          <Value>-1</Value>
+        </Operand>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Zip" />
+      </Expression>
+      <Expression xsi:type="InputMapping">
+        <PropertyMappings>
+          <Property Name="Y" Selector="Item1" />
+          <Property Name="X" Selector="Item2" />
+        </PropertyMappings>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:CreateVector3">
+          <gl:X>0.1</gl:X>
+          <gl:Y>0</gl:Y>
+          <gl:Z>0</gl:Z>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="PropertyMapping">
+        <PropertyMappings>
+          <Property Name="Position" />
+        </PropertyMappings>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:TransformRelative">
+          <gl:Order>Append</gl:Order>
+          <gl:Position>
+            <gl:X>0.1</gl:X>
+            <gl:Y>0</gl:Y>
+            <gl:Z>0</gl:Z>
+          </gl:Position>
+          <gl:Rotation>
+            <gl:Xyz>
+              <gl:X>0</gl:X>
+              <gl:Y>0</gl:Y>
+              <gl:Z>0</gl:Z>
+            </gl:Xyz>
+            <gl:W>1</gl:W>
+          </gl:Rotation>
+          <gl:Scale>
+            <gl:X>1</gl:X>
+            <gl:Y>1</gl:Y>
+            <gl:Z>1</gl:Z>
+          </gl:Scale>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:RotateY">
+          <gl:Order>Prepend</gl:Order>
+          <gl:Angle>-1.57079637</gl:Angle>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:RotateZ">
+          <gl:Order>Prepend</gl:Order>
+          <gl:Angle>-1.57079637</gl:Angle>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:Invert" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:RotateZ">
+          <gl:Order>Prepend</gl:Order>
+          <gl:Angle>1.57079637</gl:Angle>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="gl:ExtrinsicsTransform" />
+      </Expression>
+      <Expression xsi:type="MulticastSubject">
+        <Name>ViewOffset</Name>
       </Expression>
     </Nodes>
     <Edges>
@@ -1462,35 +1705,89 @@
       <Edge From="8" To="9" Label="Source1" />
       <Edge From="9" To="10" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
+      <Edge From="11" To="14" Label="Source1" />
       <Edge From="12" To="13" Label="Source1" />
-      <Edge From="13" To="14" Label="Source1" />
       <Edge From="14" To="15" Label="Source1" />
-      <Edge From="15" To="16" Label="Source1" />
+      <Edge From="17" To="18" Label="Source1" />
+      <Edge From="18" To="19" Label="Source1" />
       <Edge From="19" To="20" Label="Source1" />
-      <Edge From="22" To="23" Label="Source1" />
-      <Edge From="23" To="29" Label="Source1" />
+      <Edge From="20" To="21" Label="Source1" />
+      <Edge From="21" To="22" Label="Source1" />
+      <Edge From="23" To="26" Label="Source1" />
       <Edge From="24" To="25" Label="Source1" />
-      <Edge From="25" To="26" Label="Source1" />
+      <Edge From="25" To="26" Label="Source2" />
       <Edge From="26" To="27" Label="Source1" />
       <Edge From="27" To="28" Label="Source1" />
-      <Edge From="28" To="29" Label="Source2" />
-      <Edge From="29" To="31" Label="Source1" />
-      <Edge From="30" To="31" Label="Source2" />
+      <Edge From="28" To="29" Label="Source1" />
+      <Edge From="30" To="31" Label="Source1" />
       <Edge From="31" To="32" Label="Source1" />
-      <Edge From="33" To="34" Label="Source1" />
-      <Edge From="34" To="38" Label="Source1" />
+      <Edge From="31" To="37" Label="Source1" />
+      <Edge From="32" To="33" Label="Source1" />
+      <Edge From="33" To="35" Label="Source1" />
+      <Edge From="34" To="35" Label="Source2" />
       <Edge From="35" To="36" Label="Source1" />
-      <Edge From="36" To="37" Label="Source1" />
-      <Edge From="37" To="38" Label="Source2" />
-      <Edge From="38" To="39" Label="Source1" />
+      <Edge From="36" To="42" Label="Source1" />
+      <Edge From="37" To="38" Label="Source1" />
+      <Edge From="38" To="40" Label="Source1" />
+      <Edge From="39" To="40" Label="Source2" />
       <Edge From="40" To="41" Label="Source1" />
-      <Edge From="41" To="42" Label="Source1" />
-      <Edge From="41" To="46" Label="Source1" />
+      <Edge From="41" To="42" Label="Source2" />
       <Edge From="42" To="43" Label="Source1" />
       <Edge From="43" To="44" Label="Source1" />
-      <Edge From="44" To="45" Label="Source1" />
-      <Edge From="45" To="46" Label="Source2" />
-      <Edge From="46" To="47" Label="Source1" />
+      <Edge From="45" To="46" Label="Source1" />
+      <Edge From="46" To="50" Label="Source1" />
+      <Edge From="47" To="48" Label="Source1" />
+      <Edge From="48" To="49" Label="Source1" />
+      <Edge From="49" To="50" Label="Source2" />
+      <Edge From="50" To="51" Label="Source1" />
+      <Edge From="52" To="53" Label="Source1" />
+      <Edge From="52" To="63" Label="Source1" />
+      <Edge From="53" To="59" Label="Source1" />
+      <Edge From="54" To="55" Label="Source1" />
+      <Edge From="55" To="56" Label="Source1" />
+      <Edge From="56" To="57" Label="Source1" />
+      <Edge From="57" To="58" Label="Source1" />
+      <Edge From="58" To="59" Label="Source2" />
+      <Edge From="58" To="64" Label="Source2" />
+      <Edge From="59" To="61" Label="Source1" />
+      <Edge From="60" To="61" Label="Source2" />
+      <Edge From="61" To="62" Label="Source1" />
+      <Edge From="62" To="68" Label="Source1" />
+      <Edge From="63" To="64" Label="Source1" />
+      <Edge From="64" To="66" Label="Source1" />
+      <Edge From="65" To="66" Label="Source2" />
+      <Edge From="66" To="67" Label="Source1" />
+      <Edge From="67" To="68" Label="Source2" />
+      <Edge From="68" To="70" Label="Source1" />
+      <Edge From="69" To="70" Label="Source2" />
+      <Edge From="70" To="71" Label="Source1" />
+      <Edge From="71" To="72" Label="Source1" />
+      <Edge From="72" To="74" Label="Source1" />
+      <Edge From="73" To="74" Label="Source2" />
+      <Edge From="74" To="75" Label="Source1" />
+      <Edge From="76" To="77" Label="Source1" />
+      <Edge From="76" To="78" Label="Source1" />
+      <Edge From="77" To="80" Label="Source1" />
+      <Edge From="78" To="79" Label="Source1" />
+      <Edge From="79" To="80" Label="Source2" />
+      <Edge From="80" To="81" Label="Source1" />
+      <Edge From="81" To="91" Label="Source1" />
+      <Edge From="82" To="83" Label="Source1" />
+      <Edge From="83" To="84" Label="Source1" />
+      <Edge From="83" To="85" Label="Source1" />
+      <Edge From="84" To="87" Label="Source1" />
+      <Edge From="85" To="86" Label="Source1" />
+      <Edge From="86" To="87" Label="Source2" />
+      <Edge From="87" To="88" Label="Source1" />
+      <Edge From="88" To="89" Label="Source1" />
+      <Edge From="89" To="90" Label="Source1" />
+      <Edge From="90" To="91" Label="Source2" />
+      <Edge From="91" To="92" Label="Source1" />
+      <Edge From="92" To="93" Label="Source1" />
+      <Edge From="93" To="94" Label="Source1" />
+      <Edge From="94" To="95" Label="Source1" />
+      <Edge From="95" To="96" Label="Source1" />
+      <Edge From="96" To="97" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

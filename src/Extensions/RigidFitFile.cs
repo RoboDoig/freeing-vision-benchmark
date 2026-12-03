@@ -150,10 +150,7 @@ namespace UclOpenFreeingVisionBenchmark
     /// <summary>
     /// Loads a <see cref="RigidFit"/> previously written by <see cref="SaveRigidFit"/>.
     /// </summary>
-    [Combinator]
-    [Description("Loads a RigidFit from a JSON file written by SaveRigidFit.")]
-    [WorkflowElementCategory(ElementCategory.Source)]
-    public class LoadRigidFit
+    public class LoadRigidFit : Source<RigidFit>
     {
         [FileNameFilter("JSON files (*.json)|*.json|All files (*.*)|*.*")]
         [Editor("Bonsai.Design.OpenFileNameEditor, Bonsai.Design", DesignTypes.UITypeEditor)]
@@ -161,7 +158,7 @@ namespace UclOpenFreeingVisionBenchmark
         public string FileName { get; set; }
 
         /// <summary>Loads the fit once, when the workflow starts.</summary>
-        public IObservable<RigidFit> Generate()
+        public override IObservable<RigidFit> Generate()
         {
             return Observable.Defer(() => Observable.Return(Load()));
         }
